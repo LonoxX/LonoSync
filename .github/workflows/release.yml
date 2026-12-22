@@ -26,7 +26,7 @@ jobs:
 
       - name: Get next version
         id: version
-        uses: thenativeweb/get-next-version@2.7.3
+        uses: thenativeweb/get-next-version@2.8.4
 
   release:
     needs: check-version
