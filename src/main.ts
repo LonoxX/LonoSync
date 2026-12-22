@@ -2557,17 +2557,14 @@ class SharedFoldersModal extends Modal {
       return;
     }
 
-    let mine: Awaited<ReturnType<typeof api.listMyFolderShares>>['shares'] = [];
-    let incoming: Awaited<ReturnType<typeof api.listIncomingFolderShares>>['shares'] = [];
+    let lists;
     try {
-      [{ shares: mine }, { shares: incoming }] = await Promise.all([
-        api.listMyFolderShares(),
-        api.listIncomingFolderShares(),
-      ]);
+      lists = await Promise.all([api.listMyFolderShares(), api.listIncomingFolderShares()]);
     } catch (e) {
       contentEl.createEl('p', { text: t('folderShares.loadFailed', { error: errorText(e) }), cls: 'setting-item-description' });
       return;
     }
+    const [{ shares: mine }, { shares: incoming }] = lists;
 
     new Setting(contentEl).setName(t('folderShares.mine')).setHeading();
     if (mine.length === 0) {

@@ -608,7 +608,6 @@ export class ShareManager {
   }
 
   async handleRevoked(shareId: string): Promise<void> {
-    let confirmedGone = false;
     try {
       const [mine, incoming] = await Promise.all([
         this.d.api.listMyFolderShares(),
@@ -616,8 +615,7 @@ export class ShareManager {
       ]);
       const stillOwner = mine.shares.some((s) => s.shareId === shareId);
       const stillMember = incoming.shares.some((s) => s.shareId === shareId);
-      confirmedGone = !stillOwner && !stillMember;
-      if (!confirmedGone) {
+      if (stillOwner || stillMember) {
         this.d.log(t('log.share.stillMember', { id: shareId.slice(0, 6) }));
         return;
       }
