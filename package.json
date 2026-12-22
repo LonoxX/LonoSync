@@ -1,0 +1,42 @@
+{
+  "name": "lonosync-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sync your vault across devices with end-to-end encryption through a self-hosted LonoSync server.",
+  "license": "MIT",
+  "author": "LonoxX <contact@lonoxx.me>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LonoxX/LonoSync.git"
+  },
+  "homepage": "https://github.com/LonoxX/LonoSync",
+  "bugs": "https://github.com/LonoxX/LonoSync/issues",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "version": "node version-bump.mjs && git add manifest.json versions.json"
+  },
+  "dependencies": {
+    "hash-wasm": "^4.13.0"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "^1.16.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "eslint-plugin-n": {
+      "minimatch": "^11.0.21"
+    }
+  }
+}

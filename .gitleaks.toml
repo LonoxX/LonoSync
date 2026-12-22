@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Identifier for encrypted private keys"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^([A-Za-z_$][\w$]*\.)*wrappedPriv(Key|B64)?$''']

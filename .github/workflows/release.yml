@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  check-version:
+    needs: check
+    runs-on: ubuntu-latest
+    outputs:
+      hasNextVersion: ${{ steps.version.outputs.hasNextVersion }}
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Get next version
+        id: version
+        uses: thenativeweb/get-next-version@2.8.4
+
+  release:
+    needs: check-version
+    if: needs.check-version.outputs.hasNextVersion == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Update version files
+        env:
+          NEW_VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          if [ "$(node -p "require('./package.json').version")" != "$NEW_VERSION" ]; then
+            npm version "$NEW_VERSION" --no-git-tag-version
+          fi
+
+      - name: Build
+        run: |
+          npm run build
+          test -f main.js && test -f manifest.json && test -f styles.css
+
+      - name: Commit and push version changes
+        env:
+          NEW_VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add package.json package-lock.json manifest.json versions.json
+            git commit -m "chore: bump version to $NEW_VERSION [skip ci]"
+            git push origin master
+          fi
+
+      - name: Create and push tag
+        env:
+          NEW_VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          git tag "$NEW_VERSION"
+          git push origin "$NEW_VERSION"
+
+      - name: Create GitHub release
+        env:
+          NEW_VERSION: ${{ needs.check-version.outputs.version }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$NEW_VERSION" \
+            --title "$NEW_VERSION" \
+            --generate-notes \
+            --latest \
+            main.js manifest.json styles.css

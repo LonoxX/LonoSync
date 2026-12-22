@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    labels:
+      - Dependencies
+    allow:
+      - dependency-type: direct
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+    ignore:
+      # Pinned by the obsidian package
+      - dependency-name: "@codemirror/*"
+      # typescript-eslint supports TypeScript < 6.1 only
+      - dependency-name: typescript
+        versions: [">= 6.1.0"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    target-branch: develop
+    schedule:
+      interval: monthly
