@@ -21,7 +21,7 @@ export interface IdentityKeypair {
 }
 
 export async function generateIdentity(vaultKey: Bytes): Promise<IdentityKeypair> {
-  const kp = (await crypto.subtle.generateKey(ECDH, true, ['deriveBits'])) as CryptoKeyPair;
+  const kp = await crypto.subtle.generateKey(ECDH, true, ['deriveBits']);
   const pubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
   const privPkcs8 = new Uint8Array(await crypto.subtle.exportKey('pkcs8', kp.privateKey));
   return { pubKeyB64: toBase64(pubRaw), wrappedPrivB64: await seal(await idkKey(vaultKey), privPkcs8) };

@@ -33,9 +33,9 @@ export class DeletedFilesModal extends Modal {
         this.select = d.selectEl;
         this.select.setAttribute('aria-label', t('deleted.scope'));
         this.scopes.forEach(({ label }, i) => d.addOption(String(i), label));
-        d.setValue(String(this.selected)).onChange(async (value) => {
+        d.setValue(String(this.selected)).onChange((value) => {
           this.selected = Number(value);
-          await this.render();
+          void this.render();
         });
       });
     }

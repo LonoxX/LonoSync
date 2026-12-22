@@ -102,7 +102,8 @@ export interface SConflict {
 
 export interface SError {
   t: 'error';
-  code: 'quota-exceeded' | 'too-many-files' | 'meta-too-large' | 'missing-chunks' | 'bad-op' | 'unauthorized' | 'internal' | string;
+  /** quota-exceeded, too-many-files, meta-too-large, missing-chunks, bad-op, unauthorized, internal or a newer code */
+  code: string;
   pathId?: string;
   missing?: string[];
   message?: string;

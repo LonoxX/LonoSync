@@ -38,12 +38,8 @@ class BlameWidget extends WidgetType {
   eq(other: BlameWidget): boolean {
     return other.label === this.label;
   }
-  toDOM(view: EditorView): HTMLElement {
-    const el = view.dom.ownerDocument.createElement('span');
-    el.className = 'lonosync-blame';
-    el.textContent = this.label;
-    el.setAttribute('aria-hidden', 'true');
-    return el;
+  toDOM(): HTMLElement {
+    return createSpan({ cls: 'lonosync-blame', text: this.label, attr: { 'aria-hidden': 'true' } });
   }
   ignoreEvent(): boolean {
     return false;

@@ -658,9 +658,7 @@ export class ShareManager {
     const folder = this.d.app.vault.getFolderByPath(norm);
     if (!folder) return true;
     try {
-      const moved = await this.d.app.fileManager.trashFile(folder).then(() => true, () => false);
-      // Use the vault trash only after the preferred trash failed.
-      if (!moved) await this.d.app.vault.trash(folder, false);
+      await this.d.app.fileManager.trashFile(folder);
       if (this.d.app.vault.getFolderByPath(norm)) return false;
       this.d.log(t('log.share.trashed', { mount: norm }));
       return true;
