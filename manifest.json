@@ -1,0 +1,15 @@
+{
+	"id": "lonosync",
+	"name": "LonoSync",
+	"version": "1.0.0",
+	"minAppVersion": "1.15.1",
+	"description": "Sync your vault across devices with end-to-end encryption through a self-hosted LonoSync server.",
+	"author": "LonoxX",
+	"authorUrl": "https://github.com/LonoxX",
+	"isDesktopOnly": false,
+	"fundingUrl": {
+		"GitHub Sponsors": "https://github.com/sponsors/LonoxX",
+		"Ko-fi": "https://ko-fi.com/lonoxx",
+		"Buy Me a Coffee": "https://buymeacoffee.com/lonoxx"
+	}
+}
